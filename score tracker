@@ -1,0 +1,96 @@
+# score tracker review version 2.1
+
+# Function to print scores
+def display_scores(team1_name, team1_score, team2_name, team2_score):
+    print(f'Current Score | {team1_name}: {team1_score} | {team2_name}: {team2_score}')
+
+print("My Score Tracker")
+
+# Get team names
+team1 = input('Enter team 1 name: ')
+team2 = input('Enter team 2 name: ')
+
+# Determine max score
+while True:
+    max_score_input = input('Enter score to win: ')
+    if max_score_input == "":
+        print('Please enter winning score')
+        continue
+
+    only_nums = True
+    for character in max_score_input:
+        if character not in '0123456789':
+            only_nums = False
+
+    if only_nums:
+        if int(max_score_input) > 0:
+            max_score = int(max_score_input)
+            break
+        else:
+            print('Please enter a whole number!')
+    else:
+        print('Numbers Only')
+
+print('### Game Started ###')
+
+score1 = 0
+score2 = 0
+
+# MAIN GAME LOOP
+while True:
+    # Get team 1 score
+    score1_input = input('Enter ' + team1 + ' score: ')
+    if score1_input.lower() == 'game over':        
+        break
+
+    only_nums = True
+    for character in score1_input:
+        if character not in "0123456789":
+            only_nums = False
+
+    if only_nums and score1_input != "":
+        score1 = int(score1_input)
+    else:
+        print('Please enter a positive number')
+        continue
+
+    # Get team 2 score
+    score2_input = input('Enter ' + team2 + ' score: ')
+    if score2_input.lower() == 'game over':         
+        break
+
+    only_nums = True
+    for character in score2_input:
+        if character not in "0123456789":
+            only_nums = False
+
+    if only_nums and score2_input != "":
+        score2 = int(score2_input)
+    else:
+        print('Please enter a positive number')
+        continue     
+
+    # Show scores
+    display_scores(team1, score1, team2, score2)
+
+    # Check if someone reached or passed max score
+    if score1 >= max_score or score2 >= max_score:
+        break
+
+# Final totals and declare a winner
+print('#' * 10, "Final Score", '#' * 10)
+print()
+print(f"{team1}: {score1} | {team2}: {score2}")
+
+if score1 >= max_score and score1 > score2:
+    print(f'Winner: {team1}🏆')
+elif score2 >= max_score and score2 > score1:
+    print(f'Winner: {team2}🏆')
+elif score1 > score2:
+    print(f'Winner: {team1}🏆')
+elif score2 > score1:
+    print(f'Winner: {team2}🏆')
+else:
+    print('Tie Game')
+print()
+
